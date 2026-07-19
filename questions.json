@@ -1,0 +1,1086 @@
+{
+  "schema_version": 1,
+  "note": "Whetstone seed question bank. Add your own by copying an object. 'topic' is the filter key shown in the app; keep it consistent so topic selection works. 'answer' is the correct option key.",
+  "questions": [
+    {
+      "id": "cissp-001",
+      "topic": "CISSP",
+      "domain": "Security & Risk Management",
+      "difficulty": "medium",
+      "question": "A critical asset is valued at $500,000. A threat is expected to destroy 40% of the asset's value per occurrence, and occurs about twice per year. What is the Annualized Loss Expectancy (ALE)?",
+      "options": {
+        "A": "$250,000",
+        "B": "$400,000",
+        "C": "$100,000",
+        "D": "$200,000"
+      },
+      "answer": "B",
+      "explanation": "SLE = AV x EF = $500,000 x 0.40 = $200,000. ALE = SLE x ARO = $200,000 x 2 = $400,000. The exam treats AV as static and ARO as a plain multiplier - no compounding or residual-value adjustment."
+    },
+    {
+      "id": "cissp-002",
+      "topic": "CISSP",
+      "domain": "Security Architecture & Engineering",
+      "difficulty": "medium",
+      "question": "A user cleared to Secret is logged in at the Secret level under Bell-LaPadula. Which action does the *-property (star property) specifically prevent?",
+      "options": {
+        "A": "Writing to a Top Secret document",
+        "B": "Reading a Top Secret document",
+        "C": "Writing to a Confidential document",
+        "D": "Reading a Confidential document"
+      },
+      "answer": "C",
+      "explanation": "The *-property is 'no write down' - it stops writing to a lower classification (Confidential). Reading Top Secret is blocked by the Simple Security Property ('no read up'), a different rule. Bell-LaPadula protects confidentiality; write-up is permitted."
+    },
+    {
+      "id": "cissp-003",
+      "topic": "CISSP",
+      "domain": "Security & Risk Management",
+      "difficulty": "medium",
+      "question": "Which statement best distinguishes due diligence from due care?",
+      "options": {
+        "A": "Due diligence is acting prudently; due care is investigating the risk",
+        "B": "They are synonyms used interchangeably in law",
+        "C": "Due diligence is investigating/understanding the risk; due care is the ongoing prudent action taken to address it",
+        "D": "Due diligence applies only to mergers; due care applies only to IT"
+      },
+      "answer": "C",
+      "explanation": "Due diligence = doing the homework to identify and understand risks (knowing what should be done). Due care = the reasonable, ongoing actions a prudent person takes to address them (doing it). Diligence informs, care acts."
+    },
+    {
+      "id": "cissp-004",
+      "topic": "CISSP",
+      "domain": "Security & Risk Management (BCP/DRP)",
+      "difficulty": "easy",
+      "question": "Which metric defines the maximum acceptable amount of data loss, expressed as a point in time before an incident?",
+      "options": {
+        "A": "MTD (Maximum Tolerable Downtime)",
+        "B": "RTO (Recovery Time Objective)",
+        "C": "RPO (Recovery Point Objective)",
+        "D": "MTBF (Mean Time Between Failures)"
+      },
+      "answer": "C",
+      "explanation": "RPO is how much data (measured in time) you can afford to lose - it sets backup frequency. RTO is how fast you must restore. MTD is the total outage the business can survive; RTO must be less than MTD."
+    },
+    {
+      "id": "cissp-005",
+      "topic": "CISSP",
+      "domain": "Cryptography",
+      "difficulty": "medium",
+      "question": "Which property is provided by a digital signature but NOT by a symmetric-key MAC?",
+      "options": {
+        "A": "Confidentiality",
+        "B": "Integrity",
+        "C": "Availability",
+        "D": "Non-repudiation"
+      },
+      "answer": "D",
+      "explanation": "Both a MAC and a digital signature provide integrity and authenticity. Only the digital signature provides non-repudiation, because it is created with the signer's private key that no one else holds. A symmetric MAC uses a shared key, so either party could have produced it."
+    },
+    {
+      "id": "cissp-006",
+      "topic": "CISSP",
+      "domain": "Identity & Access Management",
+      "difficulty": "medium",
+      "question": "In a Kerberos exchange, what does the client present to the Ticket Granting Service (TGS) to request access to a specific network service?",
+      "options": {
+        "A": "A Ticket Granting Ticket (TGT)",
+        "B": "A one-time password token",
+        "C": "The service's private key",
+        "D": "The KDC's public certificate"
+      },
+      "answer": "A",
+      "explanation": "After authenticating, the client receives a TGT from the Authentication Server. It presents that TGT to the TGS to obtain a service ticket for a particular resource. Kerberos is symmetric-key based; there is no service private key or certificate in the core flow."
+    },
+    {
+      "id": "gicsp-001",
+      "topic": "GICSP",
+      "domain": "ICS Incident Response",
+      "difficulty": "hard",
+      "question": "Malware is confirmed on an HMI at Purdue Level 2 in an operating chemical plant; the HMI monitors an active exothermic process. The IT SOC wants it disconnected and powered down immediately. What should drive your FIRST action?",
+      "options": {
+        "A": "Isolate the entire Level 2 segment at the firewall to block lateral movement",
+        "B": "Push an EDR/AV update to clean the HMI in place",
+        "C": "Disconnect and power down the HMI immediately - containment is always first",
+        "D": "Confirm operators retain safe visibility and control of the process before any containment action that removes the HMI"
+      },
+      "answer": "D",
+      "explanation": "ICS IR doctrine (NIST 800-82, SANS ICS515) reorders the IT playbook to safety and process control first, then containment. Removing or isolating the HMI could blind operators to a runaway-capable reaction, turning a cyber event into a safety event. Containment actions come only after safe view/control is assured."
+    },
+    {
+      "id": "gicsp-002",
+      "topic": "GICSP",
+      "domain": "Asset Visibility",
+      "difficulty": "hard",
+      "question": "A passive monitoring tool taps a Level 2 network via SPAN. Which device is LEAST likely to appear in the resulting asset inventory?",
+      "options": {
+        "A": "A Windows HMI communicating with PLCs over Ethernet",
+        "B": "A field transmitter on Modbus RTU (serial) behind a serial-to-Ethernet gateway",
+        "C": "A managed switch forwarding syslog to a historian",
+        "D": "A PLC polling remote I/O over Modbus TCP"
+      },
+      "answer": "B",
+      "explanation": "Passive monitoring only inventories what emits distinguishable Ethernet frames on the monitored span. Devices behind a serial-to-Ethernet gateway collapse into the gateway's single IP/MAC - the individual serial endpoints never appear. Serial-behind-gateway is passive monitoring's classic blind spot."
+    },
+    {
+      "id": "gicsp-003",
+      "topic": "GICSP",
+      "domain": "Purdue Model",
+      "difficulty": "easy",
+      "question": "In the Purdue Enterprise Reference Architecture, at which level do PLCs and RTUs that directly control the physical process reside?",
+      "options": {
+        "A": "Level 1",
+        "B": "Level 2",
+        "C": "Level 0",
+        "D": "Level 3"
+      },
+      "answer": "A",
+      "explanation": "Level 0 is the physical process (sensors/actuators). Level 1 is basic control - PLCs, RTUs, IEDs. Level 2 is supervisory (HMI, SCADA). Level 3 is site operations (historian, engineering workstations). Level 3.5 is the industrial DMZ."
+    },
+    {
+      "id": "gicsp-004",
+      "topic": "GICSP",
+      "domain": "Protocols",
+      "difficulty": "medium",
+      "question": "What is the primary security weakness inherent to standard Modbus (TCP or serial)?",
+      "options": {
+        "A": "It provides no authentication or encryption - any node can issue valid commands",
+        "B": "It uses weak 40-bit encryption",
+        "C": "It requires certificates that are hard to manage",
+        "D": "It is vulnerable only to replay attacks, nothing else"
+      },
+      "answer": "A",
+      "explanation": "Modbus was designed in 1979 for trusted serial links. It has no authentication, no encryption, and no integrity checking - a reachable node can read or write registers/coils at will. Security must come from network segmentation and monitoring, not the protocol."
+    },
+    {
+      "id": "gicsp-005",
+      "topic": "GICSP",
+      "domain": "Assessment Methods",
+      "difficulty": "medium",
+      "question": "Why is active vulnerability scanning (e.g., an aggressive Nmap or Nessus scan) generally avoided on live OT networks?",
+      "options": {
+        "A": "Legacy field devices can fault, hang, or reboot from unexpected traffic, risking process disruption",
+        "B": "OT devices always block scan traffic, so it returns nothing",
+        "C": "It violates IEC 62443 licensing terms",
+        "D": "It is too slow to complete within a maintenance window"
+      },
+      "answer": "A",
+      "explanation": "Many PLCs/RTUs have thin network stacks and can crash or enter fault/stop state from malformed or high-volume probes - a process safety risk. Passive discovery and vendor-supported, throttled methods are preferred on production OT."
+    },
+    {
+      "id": "iec62443-001",
+      "topic": "IEC 62443",
+      "domain": "Security Levels",
+      "difficulty": "medium",
+      "question": "Under IEC 62443, what does a Security Level (SL) fundamentally describe?",
+      "options": {
+        "A": "The uptime percentage guaranteed by the vendor",
+        "B": "The number of firewalls between zones",
+        "C": "The capability/resources/motivation of the threat the countermeasures must resist",
+        "D": "The dollar value of the asset being protected"
+      },
+      "answer": "C",
+      "explanation": "SLs are defined by adversary capability. SL1 resists casual/coincidental violation; SL2 intentional violation with simple means/low resources/generic skills; SL3 sophisticated means/moderate resources/IACS-specific skills; SL4 sophisticated means with extended resources. It's threat-based, not asset-value based."
+    },
+    {
+      "id": "iec62443-002",
+      "topic": "IEC 62443",
+      "domain": "Zones & Conduits",
+      "difficulty": "medium",
+      "question": "In the IEC 62443 zone-and-conduit model, what is a 'conduit'?",
+      "options": {
+        "A": "A grouping of assets sharing common security requirements",
+        "B": "A documented list of approved vendors",
+        "C": "The physical cable tray carrying network wiring",
+        "D": "A logical or physical grouping of communications that connects two or more zones"
+      },
+      "answer": "D",
+      "explanation": "A zone groups assets with shared security requirements; a conduit is the communication pathway between zones and gets its own security requirements. Segmenting into zones and controlling the conduits between them is the core of 62443 network architecture."
+    },
+    {
+      "id": "iec62443-003",
+      "topic": "IEC 62443",
+      "domain": "Foundational Requirements",
+      "difficulty": "hard",
+      "question": "IEC 62443 defines seven Foundational Requirements (FRs). Which FR is concerned with ensuring the availability of the control system against denial-of-service and resource exhaustion?",
+      "options": {
+        "A": "FR 7 - Resource Availability (RA)",
+        "B": "FR 5 - Restricted Data Flow (RDF)",
+        "C": "FR 1 - Identification & Authentication Control (IAC)",
+        "D": "FR 3 - System Integrity (SI)"
+      },
+      "answer": "A",
+      "explanation": "The seven FRs are IAC, UC (Use Control), SI, DC (Data Confidentiality), RDF, TRE (Timely Response to Events), and RA (Resource Availability). FR7/RA specifically addresses keeping the system available against DoS and resource exhaustion - fitting OT's availability-first priority."
+    },
+    {
+      "id": "iec62443-004",
+      "topic": "IEC 62443",
+      "domain": "Standard Structure",
+      "difficulty": "medium",
+      "question": "Which part of the IEC 62443 series specifies the system security requirements and security levels (the technical requirements for an integrated IACS)?",
+      "options": {
+        "A": "62443-3-3 (system security requirements and security levels)",
+        "B": "62443-2-1 (establishing an IACS security program)",
+        "C": "62443-4-2 (technical security requirements for IACS components)",
+        "D": "62443-1-1 (terminology, concepts, models)"
+      },
+      "answer": "A",
+      "explanation": "62443-3-3 covers system-level security requirements and SLs. 62443-4-2 is component-level. 62443-2-1 is the security program (CSMS, the OT analogue of an ISMS). 62443-1-1 is foundational terminology and models."
+    },
+    {
+      "id": "nist80082-001",
+      "topic": "NIST 800-82",
+      "domain": "Scope & Priorities",
+      "difficulty": "easy",
+      "question": "NIST SP 800-82 is best described as which of the following?",
+      "options": {
+        "A": "A hardware certification standard for PLCs",
+        "B": "A guide to Operational Technology (OT) security",
+        "C": "A risk management framework for financial systems",
+        "D": "A catalog of encryption algorithms approved for federal use"
+      },
+      "answer": "B",
+      "explanation": "SP 800-82 (Rev. 3 broadened the title from 'ICS' to 'OT Security') provides guidance on securing OT/ICS, including tailoring NIST 800-53 controls with OT overlays and accounting for OT's safety- and availability-first priorities."
+    },
+    {
+      "id": "nist80082-002",
+      "topic": "NIST 800-82",
+      "domain": "IT vs OT",
+      "difficulty": "medium",
+      "question": "According to 800-82, how do the priorities of the classic CIA triad typically differ in OT versus IT environments?",
+      "options": {
+        "A": "OT and IT prioritize identically",
+        "B": "OT commonly prioritizes availability (and safety) highest, often inverting the IT emphasis on confidentiality",
+        "C": "OT ignores the CIA triad entirely",
+        "D": "OT prioritizes confidentiality above all due to trade secrets"
+      },
+      "answer": "B",
+      "explanation": "In OT, safety and availability of the process usually outrank confidentiality - a control system that stops can cause physical harm. 800-82 stresses this reordering, which is why IT security controls can't be lifted into OT unchanged."
+    },
+    {
+      "id": "grid-001",
+      "topic": "GRID",
+      "domain": "ICS Cyber Kill Chain",
+      "difficulty": "hard",
+      "question": "The ICS Cyber Kill Chain (Assante & Lee) differs from the traditional kill chain primarily because it has how many stages, and why?",
+      "options": {
+        "A": "Two stages - an IT/enterprise intrusion stage, then a separate ICS attack development-and-execution stage",
+        "B": "Seven stages identical to Lockheed Martin's model",
+        "C": "Three stages, one per Purdue level",
+        "D": "One stage, because ICS attacks are simpler"
+      },
+      "answer": "A",
+      "explanation": "Stage 1 mirrors the classic intrusion into the IT/enterprise environment. Stage 2 is unique to ICS: developing, testing, delivering, and executing an attack that manipulates the physical process. The two-stage view reflects that causing physical effects needs a deliberate second campaign."
+    },
+    {
+      "id": "grid-002",
+      "topic": "GRID",
+      "domain": "Sliding Scale of Cyber Security",
+      "difficulty": "medium",
+      "question": "On the SANS Sliding Scale of Cyber Security, where does threat hunting and responding to adversaries inside the environment primarily fall?",
+      "options": {
+        "A": "Active Defense",
+        "B": "Passive Defense",
+        "C": "Offense",
+        "D": "Architecture"
+      },
+      "answer": "A",
+      "explanation": "The five categories are Architecture, Passive Defense, Active Defense, Intelligence, and Offense. Active Defense is the analyst-driven work of monitoring, hunting, responding to, and learning from adversaries within the environment - the heart of ICS515/GRID."
+    },
+    {
+      "id": "grid-003",
+      "topic": "GRID",
+      "domain": "Active Defense",
+      "difficulty": "medium",
+      "question": "In ICS active defense, what is the main purpose of a Collection Management Framework (CMF)?",
+      "options": {
+        "A": "To bill customers for data storage",
+        "B": "To encrypt all collected logs",
+        "C": "To document what data/telemetry is available and where, so responders know their visibility and gaps",
+        "D": "To replace the SIEM entirely"
+      },
+      "answer": "C",
+      "explanation": "A CMF maps what visibility you actually have - which assets/log sources provide what data and where the blind spots are. In OT, where telemetry is sparse, knowing your collection gaps before an incident is critical to scoping what you can and can't detect."
+    },
+    {
+      "id": "nerccip-001",
+      "topic": "NERC CIP",
+      "domain": "Scope",
+      "difficulty": "easy",
+      "question": "The NERC CIP standards apply to the security of which of the following?",
+      "options": {
+        "A": "All U.S. government IT systems",
+        "B": "The Bulk Electric System (BES) in North America",
+        "C": "Payment card processing environments",
+        "D": "Healthcare patient records"
+      },
+      "answer": "B",
+      "explanation": "NERC CIP (Critical Infrastructure Protection) is a set of mandatory, enforceable reliability standards for the North American Bulk Electric System. FedRAMP, PCI DSS, and HIPAA cover the other domains listed."
+    },
+    {
+      "id": "nerccip-002",
+      "topic": "NERC CIP",
+      "domain": "Standard Mapping",
+      "difficulty": "hard",
+      "question": "Which NERC CIP standard is primarily concerned with the Electronic Security Perimeter (ESP)?",
+      "options": {
+        "A": "CIP-002 (BES Cyber System Categorization)",
+        "B": "CIP-006 (Physical Security of BES Cyber Systems)",
+        "C": "CIP-005 (Electronic Security Perimeter(s))",
+        "D": "CIP-007 (System Security Management)"
+      },
+      "answer": "C",
+      "explanation": "CIP-005 governs the Electronic Security Perimeter and remote access. CIP-002 categorizes BES Cyber Systems (High/Medium/Low impact), CIP-006 covers physical security perimeters, and CIP-007 covers system security management (ports, patching, malware, logging)."
+    },
+    {
+      "id": "nerccip-003",
+      "topic": "NERC CIP",
+      "domain": "Categorization",
+      "difficulty": "medium",
+      "question": "CIP-002 requires entities to categorize BES Cyber Systems into which impact ratings?",
+      "options": {
+        "A": "Red / Amber / Green",
+        "B": "Critical / Non-critical",
+        "C": "Tier 1 / Tier 2 / Tier 3",
+        "D": "High / Medium / Low impact"
+      },
+      "answer": "D",
+      "explanation": "CIP-002 drives the entire compliance scope by rating BES Cyber Systems as High, Medium, or Low impact. The rating determines which controls in CIP-003 through CIP-011 apply and how stringently."
+    },
+    {
+      "id": "cism-001",
+      "topic": "CISM",
+      "domain": "Information Security Governance",
+      "difficulty": "medium",
+      "question": "From a CISM perspective, what is the PRIMARY objective of information security governance?",
+      "options": {
+        "A": "To ensure the security team passes its audits",
+        "B": "To eliminate all information security risk",
+        "C": "To deploy the latest security technologies",
+        "D": "To align the information security strategy with business objectives and goals"
+      },
+      "answer": "D",
+      "explanation": "CISM is management-oriented: governance exists to align security with business strategy and deliver value, not to chase technology or the impossible goal of zero risk. Strategic alignment is the recurring 'best answer' theme in CISM governance questions."
+    },
+    {
+      "id": "cism-002",
+      "topic": "CISM",
+      "domain": "Information Risk Management",
+      "difficulty": "medium",
+      "question": "What term describes the risk that remains after all selected controls and countermeasures have been applied?",
+      "options": {
+        "A": "Total risk",
+        "B": "Transferred risk",
+        "C": "Inherent risk",
+        "D": "Residual risk"
+      },
+      "answer": "D",
+      "explanation": "Inherent risk is risk before controls; residual risk is what's left after controls are applied. Management must formally accept residual risk against its risk appetite/tolerance. Total risk minus the effect of controls equals residual risk."
+    },
+    {
+      "id": "cism-003",
+      "topic": "CISM",
+      "domain": "Governance",
+      "difficulty": "medium",
+      "question": "Who holds ultimate accountability for an organization's information security?",
+      "options": {
+        "A": "The IT help desk",
+        "B": "The external auditors",
+        "C": "The CISO / information security manager",
+        "D": "The board of directors and senior management"
+      },
+      "answer": "D",
+      "explanation": "Accountability rests with the board and senior management - it cannot be delegated. The CISO is responsible for executing the program, but ultimate accountability for governance and risk acceptance stays at the top. This responsibility-vs-accountability split is a CISM staple."
+    },
+    {
+      "id": "cism-004",
+      "topic": "CISM",
+      "domain": "Risk Management",
+      "difficulty": "medium",
+      "question": "In risk terms, what is the distinction between risk appetite and risk tolerance?",
+      "options": {
+        "A": "Risk appetite is a legal term; risk tolerance is a technical one",
+        "B": "Risk appetite is the broad level of risk an organization is willing to accept in pursuit of objectives; risk tolerance is the acceptable variation around that level",
+        "C": "They are identical concepts",
+        "D": "Risk tolerance is always higher than total risk"
+      },
+      "answer": "B",
+      "explanation": "Risk appetite is the strategic, overall amount of risk the organization is willing to take. Risk tolerance is the acceptable deviation from that appetite for a specific objective or control - the tactical boundaries around the appetite."
+    },
+    {
+      "id": "ccna-001",
+      "topic": "CCNA",
+      "domain": "Subnetting",
+      "difficulty": "easy",
+      "question": "How many usable host addresses are available in a /27 subnet?",
+      "options": {
+        "A": "30",
+        "B": "32",
+        "C": "62",
+        "D": "14"
+      },
+      "answer": "A",
+      "explanation": "A /27 leaves 5 host bits: 2^5 = 32 addresses, minus the network and broadcast addresses = 30 usable hosts. (/30 gives 2, /29 gives 6, /28 gives 14, /26 gives 62.)"
+    },
+    {
+      "id": "ccna-002",
+      "topic": "CCNA",
+      "domain": "OSI / Devices",
+      "difficulty": "easy",
+      "question": "At which OSI layer does a traditional router make its forwarding decisions?",
+      "options": {
+        "A": "Layer 4 (Transport)",
+        "B": "Layer 2 (Data Link)",
+        "C": "Layer 1 (Physical)",
+        "D": "Layer 3 (Network)"
+      },
+      "answer": "D",
+      "explanation": "Routers forward based on Layer 3 (IP) addresses. Switches operate at Layer 2 (MAC), hubs/repeaters at Layer 1. Layer 3 switches blur the line but still make routing decisions at Layer 3."
+    },
+    {
+      "id": "ccna-003",
+      "topic": "CCNA",
+      "domain": "Addressing",
+      "difficulty": "easy",
+      "question": "Which of the following is a private (RFC 1918) IPv4 address range?",
+      "options": {
+        "A": "10.0.0.0/8",
+        "B": "172.32.0.0/12",
+        "C": "11.0.0.0/8",
+        "D": "192.169.0.0/16"
+      },
+      "answer": "A",
+      "explanation": "RFC 1918 private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16-172.31), and 192.168.0.0/16. Note 172.32.x and 192.169.x fall just outside the private blocks, and 11.0.0.0/8 is public."
+    },
+    {
+      "id": "ccna-004",
+      "topic": "CCNA",
+      "domain": "Switching",
+      "difficulty": "medium",
+      "question": "What is the primary purpose of Spanning Tree Protocol (STP) in a switched network?",
+      "options": {
+        "A": "To assign IP addresses automatically",
+        "B": "To encrypt traffic between switches",
+        "C": "To route between VLANs",
+        "D": "To prevent Layer 2 loops by blocking redundant paths"
+      },
+      "answer": "D",
+      "explanation": "STP (802.1D and successors) prevents broadcast storms and MAC table instability by detecting redundant Layer 2 paths and logically blocking them, leaving a loop-free topology while keeping links available for failover."
+    },
+    {
+      "id": "ccna-005",
+      "topic": "CCNA",
+      "domain": "VLANs",
+      "difficulty": "medium",
+      "question": "Which protocol tags Ethernet frames to carry multiple VLANs across a single trunk link?",
+      "options": {
+        "A": "802.11ac",
+        "B": "802.3af",
+        "C": "802.1Q",
+        "D": "802.1X"
+      },
+      "answer": "C",
+      "explanation": "IEEE 802.1Q inserts a VLAN tag into the Ethernet frame so a trunk can carry traffic for many VLANs. 802.1X is port-based access control, 802.3af is Power over Ethernet, 802.11ac is Wi-Fi."
+    },
+    {
+      "id": "cissp-007",
+      "topic": "CISSP",
+      "domain": "Asset Security",
+      "difficulty": "medium",
+      "question": "Which technique reliably renders data unrecoverable from magnetic media (HDD/tape) short of physical destruction?",
+      "options": {
+        "A": "Deleting the files and emptying the recycle bin",
+        "B": "Quick formatting the volume",
+        "C": "Defragmenting the drive",
+        "D": "Degaussing"
+      },
+      "answer": "D",
+      "explanation": "Degaussing uses a strong magnetic field to destroy the media's magnetic domains, erasing data (and usually the drive's servo tracks). Formatting and deletion leave recoverable remanence. Note: degaussing does NOT work on SSDs/flash, which need crypto-erase or destruction."
+    },
+    {
+      "id": "cissp-008",
+      "topic": "CISSP",
+      "domain": "Identity & Access Management",
+      "difficulty": "easy",
+      "question": "Which access control model grants permissions based on a subject's job function rather than individual identity or data labels?",
+      "options": {
+        "A": "Role-Based Access Control (RBAC)",
+        "B": "Mandatory Access Control (MAC)",
+        "C": "Discretionary Access Control (DAC)",
+        "D": "Rule-Based Access Control"
+      },
+      "answer": "A",
+      "explanation": "RBAC assigns permissions to roles (job functions) and users to roles, simplifying administration. DAC leaves access to the owner's discretion; MAC uses system-enforced labels/clearances; rule-based applies global rules (e.g., ACL time restrictions)."
+    },
+    {
+      "id": "cissp-009",
+      "topic": "CISSP",
+      "domain": "Security Architecture & Engineering",
+      "difficulty": "medium",
+      "question": "Which security model is designed to protect integrity using the axioms 'no read down, no write up'?",
+      "options": {
+        "A": "Biba",
+        "B": "Bell-LaPadula",
+        "C": "Brewer-Nash (Chinese Wall)",
+        "D": "Graham-Denning"
+      },
+      "answer": "A",
+      "explanation": "Biba is the integrity mirror of Bell-LaPadula: Simple Integrity = no read down (don't read lower-integrity data), Star Integrity = no write up (don't contaminate higher-integrity data). Bell-LaPadula protects confidentiality with the opposite directions."
+    },
+    {
+      "id": "cissp-010",
+      "topic": "CISSP",
+      "domain": "Security & Risk Management",
+      "difficulty": "easy",
+      "question": "Purchasing cyber-insurance to offset the financial impact of a breach is an example of which risk response?",
+      "options": {
+        "A": "Risk avoidance",
+        "B": "Risk mitigation",
+        "C": "Risk transference",
+        "D": "Risk acceptance"
+      },
+      "answer": "C",
+      "explanation": "Transference shifts the financial consequence of a risk to a third party (insurer, contract). Avoidance eliminates the activity; mitigation reduces likelihood/impact with controls; acceptance retains the risk. Note transference moves financial impact, not the underlying responsibility."
+    },
+    {
+      "id": "cissp-011",
+      "topic": "CISSP",
+      "domain": "Security & Risk Management (BCP)",
+      "difficulty": "medium",
+      "question": "Which analysis identifies an organization's critical business functions and quantifies the impact of their disruption over time?",
+      "options": {
+        "A": "Business Impact Analysis (BIA)",
+        "B": "Risk Assessment",
+        "C": "Disaster Recovery Plan (DRP)",
+        "D": "Business Continuity Plan (BCP)"
+      },
+      "answer": "A",
+      "explanation": "The BIA identifies critical functions, their dependencies, and the impact of downtime, producing metrics like MTD/RTO/RPO. It is the input that drives the BCP and DRP; a general risk assessment is broader and not focused on continuity impact over time."
+    },
+    {
+      "id": "gicsp-006",
+      "topic": "GICSP",
+      "domain": "Protocols",
+      "difficulty": "hard",
+      "question": "DNP3 Secure Authentication (SAv5) primarily adds which security property to DNP3?",
+      "options": {
+        "A": "Compression to reduce bandwidth",
+        "B": "Full payload encryption (confidentiality)",
+        "C": "Automatic network segmentation",
+        "D": "Authentication and integrity of messages (proof of source, tamper detection)"
+      },
+      "answer": "D",
+      "explanation": "DNP3-SA authenticates the source and protects integrity via challenge-response, so a receiver can trust that critical commands came from a legitimate master and weren't altered. It does NOT provide confidentiality/encryption - eavesdroppers can still read the data."
+    },
+    {
+      "id": "gicsp-007",
+      "topic": "GICSP",
+      "domain": "Safety Systems",
+      "difficulty": "hard",
+      "question": "Why is a cyberattack against a Safety Instrumented System (SIS) considered especially dangerous compared to attacks on the basic control system?",
+      "options": {
+        "A": "The SIS controls billing meters",
+        "B": "The SIS is the last independent automated layer that brings the process to a safe state, so compromising it removes protection against hazardous conditions",
+        "C": "The SIS stores the most confidential recipes",
+        "D": "The SIS is always internet-facing"
+      },
+      "answer": "B",
+      "explanation": "A SIS exists to detect dangerous conditions and force the process to a safe state independently of the BPCS. Compromising it (as TRITON/TRISIS attempted on Triconex controllers) can disable the final safeguard, enabling physical damage or loss of life. SIS should be segregated from the control network."
+    },
+    {
+      "id": "gicsp-008",
+      "topic": "GICSP",
+      "domain": "Purdue Model",
+      "difficulty": "medium",
+      "question": "What is the primary function of Purdue Level 3.5, the Industrial DMZ (IDMZ)?",
+      "options": {
+        "A": "To host the PLCs controlling the process",
+        "B": "To provide physical badge access to the plant",
+        "C": "To broker traffic between IT (Levels 4-5) and OT (Level 3 and below) so there are no direct IT-to-OT connections",
+        "D": "To store long-term financial records"
+      },
+      "answer": "C",
+      "explanation": "The IDMZ sits between enterprise IT and the OT environment, hosting brokers/replicas (e.g., a historian mirror, patch/jump servers) so that no traffic flows directly between IT and control systems. It's the enforced choke point in a defense-in-depth OT architecture."
+    },
+    {
+      "id": "gicsp-009",
+      "topic": "GICSP",
+      "domain": "Purdue Model",
+      "difficulty": "medium",
+      "question": "In a typical Purdue-aligned architecture, at which level does the process historian primarily reside?",
+      "options": {
+        "A": "Level 1",
+        "B": "Level 3 (site operations)",
+        "C": "Level 0",
+        "D": "Level 5 (enterprise)"
+      },
+      "answer": "B",
+      "explanation": "The primary historian lives at Level 3 (site operations) alongside engineering workstations and domain services. A read-only replica is often placed in the IDMZ (Level 3.5) so enterprise/IT users can query data without reaching into the OT network directly."
+    },
+    {
+      "id": "gicsp-010",
+      "topic": "GICSP",
+      "domain": "Threats",
+      "difficulty": "easy",
+      "question": "Even in a physically 'air-gapped' OT network, which vector remains a well-documented infection path (famously used by Stuxnet)?",
+      "options": {
+        "A": "Public Wi-Fi",
+        "B": "Cloud API calls",
+        "C": "Email phishing to the PLC",
+        "D": "Removable media such as USB drives"
+      },
+      "answer": "D",
+      "explanation": "Air gaps are routinely bridged by removable media - USB sticks used by vendors, engineers, and contractors. Stuxnet is the canonical example. This is why removable-media controls and offline scanning stations are core OT hygiene; PLCs don't run email clients."
+    },
+    {
+      "id": "iec62443-005",
+      "topic": "IEC 62443",
+      "domain": "Security Levels",
+      "difficulty": "hard",
+      "question": "In IEC 62443, which term represents the security level the asset owner determines is REQUIRED for a given zone or conduit (before implementation)?",
+      "options": {
+        "A": "SL-A (Achieved)",
+        "B": "SL-C (Capable)",
+        "C": "SL-T (Target)",
+        "D": "SL-0 (Baseline)"
+      },
+      "answer": "C",
+      "explanation": "SL-Target is the required level set from a risk assessment. SL-Capable is what a component/system can deliver if configured correctly. SL-Achieved is what's actually realized after implementation. The goal is SL-A >= SL-T for each zone/conduit."
+    },
+    {
+      "id": "iec62443-006",
+      "topic": "IEC 62443",
+      "domain": "Roles",
+      "difficulty": "medium",
+      "question": "IEC 62443 defines responsibilities across three principal roles. Which role is accountable for the IACS during its operational life?",
+      "options": {
+        "A": "Asset owner",
+        "B": "System integrator",
+        "C": "Product supplier",
+        "D": "Certification body"
+      },
+      "answer": "A",
+      "explanation": "The three roles are asset owner (operates/owns the IACS), system integrator (designs and deploys the automation solution), and product supplier (develops components/systems). The asset owner carries operational accountability and typically runs the security program (per 62443-2-1)."
+    },
+    {
+      "id": "iec62443-007",
+      "topic": "IEC 62443",
+      "domain": "Standard Structure",
+      "difficulty": "hard",
+      "question": "Which part of IEC 62443 specifies secure product development lifecycle (SDL) requirements for product suppliers?",
+      "options": {
+        "A": "62443-3-3",
+        "B": "62443-3-2",
+        "C": "62443-4-1",
+        "D": "62443-2-1"
+      },
+      "answer": "C",
+      "explanation": "62443-4-1 defines the secure development lifecycle a product supplier must follow (threat modeling, secure coding, testing, patch management). 62443-3-2 covers risk assessment and zone/conduit design; 62443-3-3 system requirements; 62443-2-1 the asset owner's security program."
+    },
+    {
+      "id": "iec62443-008",
+      "topic": "IEC 62443",
+      "domain": "Core Principles",
+      "difficulty": "medium",
+      "question": "Per IEC 62443, security countermeasures applied to an IACS must not adversely affect what?",
+      "options": {
+        "A": "The corporate marketing brand",
+        "B": "The essential functions (including safety, integrity, and availability of the process)",
+        "C": "The number of network switches",
+        "D": "The vendor's warranty terms"
+      },
+      "answer": "B",
+      "explanation": "62443 stresses that security must not compromise 'essential functions' - a control that blocks a safety action or halts the process defeats the purpose. This is the OT-specific inversion: availability and safety constrain how security is applied, unlike typical IT."
+    },
+    {
+      "id": "iec62443-009",
+      "topic": "IEC 62443",
+      "domain": "Risk Assessment",
+      "difficulty": "medium",
+      "question": "Which part of IEC 62443 guides establishing zones and conduits and conducting the detailed cyber risk assessment for a system under consideration?",
+      "options": {
+        "A": "62443-1-1",
+        "B": "62443-4-2",
+        "C": "62443-2-4",
+        "D": "62443-3-2"
+      },
+      "answer": "D",
+      "explanation": "62443-3-2 ('Security risk assessment for system design') covers partitioning the system under consideration into zones and conduits and assessing risk to set SL-Targets. 62443-4-2 is component technical requirements; 62443-2-4 covers service provider requirements."
+    },
+    {
+      "id": "nist80082-003",
+      "topic": "NIST 800-82",
+      "domain": "Control Frameworks",
+      "difficulty": "medium",
+      "question": "NIST SP 800-82 primarily guides securing OT by tailoring which NIST control catalog with OT-specific overlays?",
+      "options": {
+        "A": "NIST SP 800-88",
+        "B": "NIST SP 800-171",
+        "C": "NIST SP 800-53",
+        "D": "NIST SP 800-63"
+      },
+      "answer": "C",
+      "explanation": "800-82 applies the 800-53 security and privacy controls to OT, providing tailoring guidance/overlays that account for OT constraints (availability, legacy devices, safety). 800-171 is CUI in non-federal systems, 800-63 is digital identity, 800-88 is media sanitization."
+    },
+    {
+      "id": "nist80082-004",
+      "topic": "NIST 800-82",
+      "domain": "Operational Constraints",
+      "difficulty": "medium",
+      "question": "According to 800-82, why is timely patching frequently harder in OT than in IT?",
+      "options": {
+        "A": "Regulators forbid patching entirely",
+        "B": "OT patches are always free and automatic",
+        "C": "Availability/uptime demands, vendor validation requirements, and legacy/unsupported systems limit patch windows",
+        "D": "OT systems have no vulnerabilities"
+      },
+      "answer": "C",
+      "explanation": "OT often runs 24/7 with limited maintenance windows, requires vendor-validated patches to preserve certification/support, and includes legacy devices that can't be patched at all. 800-82 therefore emphasizes compensating controls (segmentation, monitoring) where patching isn't feasible."
+    },
+    {
+      "id": "nist80082-005",
+      "topic": "NIST 800-82",
+      "domain": "Architecture",
+      "difficulty": "easy",
+      "question": "A core network recommendation in 800-82 for connecting enterprise IT and the control network is to:",
+      "options": {
+        "A": "Disable all logging to save resources",
+        "B": "Bridge them into one flat network for simplicity",
+        "C": "Separate them and mediate traffic through a DMZ, minimizing direct connections",
+        "D": "Expose PLCs directly to the internet for remote support"
+      },
+      "answer": "C",
+      "explanation": "800-82 promotes defense-in-depth: segment IT from OT and broker any required traffic through a DMZ so there are no direct IT-to-control-network paths. Flat networks and internet-exposed controllers are exactly the anti-patterns it warns against."
+    },
+    {
+      "id": "nist80082-006",
+      "topic": "NIST 800-82",
+      "domain": "Scope",
+      "difficulty": "easy",
+      "question": "Which of the following is NOT typically an OT/ICS component within 800-82's scope?",
+      "options": {
+        "A": "Corporate email exchange server",
+        "B": "Distributed Control System (DCS)",
+        "C": "SCADA master/RTU",
+        "D": "Programmable Logic Controller (PLC)"
+      },
+      "answer": "A",
+      "explanation": "800-82 covers OT/ICS: PLCs, DCS, SCADA, RTUs, IEDs, HMIs, historians, and safety systems. A corporate email server is an enterprise IT asset. The distinction matters because OT priorities (safety/availability) differ from IT, so controls can't be lifted over unchanged."
+    },
+    {
+      "id": "nist80082-007",
+      "topic": "NIST 800-82",
+      "domain": "Priorities",
+      "difficulty": "medium",
+      "question": "800-82 stresses that in OT risk decisions, which consideration typically takes precedence that is usually secondary in IT?",
+      "options": {
+        "A": "Software licensing costs",
+        "B": "Human safety and physical process integrity",
+        "C": "Data confidentiality above all",
+        "D": "Marketing continuity"
+      },
+      "answer": "B",
+      "explanation": "In OT, a compromised or halted system can injure people or damage equipment, so human safety and process integrity/availability lead risk decisions. IT typically foregrounds confidentiality. This reordering is a central theme of 800-82."
+    },
+    {
+      "id": "grid-004",
+      "topic": "GRID",
+      "domain": "Active Defense Cycle",
+      "difficulty": "medium",
+      "question": "The SANS ICS Active Defense Cycle (ICS515) consists of which four phases?",
+      "options": {
+        "A": "Identify, Protect, Detect, Respond",
+        "B": "Asset Identification & Network Security Monitoring; Incident Response; Threat Intelligence Consumption; Threat & Environment Manipulation",
+        "C": "Recon, Weaponize, Deliver, Exploit",
+        "D": "Plan, Do, Check, Act"
+      },
+      "answer": "B",
+      "explanation": "The Active Defense Cycle iterates through knowing your environment (asset ID + NSM), responding to incidents, consuming threat intelligence, and manipulating the threat/environment (deception, hardening) - each phase feeding the next. It's the operational spine of ICS515/GRID."
+    },
+    {
+      "id": "grid-005",
+      "topic": "GRID",
+      "domain": "Intrusion Analysis",
+      "difficulty": "medium",
+      "question": "The Diamond Model of Intrusion Analysis is built around which four core features?",
+      "options": {
+        "A": "Adversary, Capability, Infrastructure, Victim",
+        "B": "Confidentiality, Integrity, Availability, Safety",
+        "C": "Detect, Deny, Disrupt, Degrade",
+        "D": "People, Process, Technology, Data"
+      },
+      "answer": "A",
+      "explanation": "The Diamond Model links an Adversary using a Capability over some Infrastructure against a Victim. Pivoting across these vertices is how analysts expand knowledge of an intrusion - a core analytic method taught in ICS515/GRID for structuring investigations."
+    },
+    {
+      "id": "grid-006",
+      "topic": "GRID",
+      "domain": "ICS Malware",
+      "difficulty": "hard",
+      "question": "Which malware specifically targeted Schneider Electric Triconex Safety Instrumented System controllers?",
+      "options": {
+        "A": "Havex",
+        "B": "TRITON / TRISIS",
+        "C": "Industroyer / CrashOverride",
+        "D": "Stuxnet"
+      },
+      "answer": "B",
+      "explanation": "TRITON (a.k.a. TRISIS/HatMan) targeted Triconex SIS controllers at a Saudi petrochemical plant (2017), aiming to reprogram safety logic - the first known malware built to attack a safety system. Stuxnet hit centrifuge PLCs; Industroyer hit grid protocols; Havex did OPC-based recon."
+    },
+    {
+      "id": "grid-007",
+      "topic": "GRID",
+      "domain": "ICS Malware",
+      "difficulty": "hard",
+      "question": "Industroyer/CrashOverride, used against the Ukrainian power grid, is notable primarily because it:",
+      "options": {
+        "A": "Only worked over Wi-Fi",
+        "B": "Natively spoke industrial protocols (e.g., IEC 60870-5-101/104, IEC 61850) to directly manipulate grid equipment",
+        "C": "Was purely ransomware demanding Bitcoin",
+        "D": "Targeted point-of-sale terminals"
+      },
+      "answer": "B",
+      "explanation": "Industroyer (2016) contained protocol-specific payload modules that spoke grid protocols directly, letting it operate breakers autonomously - a scalable, protocol-aware ICS capability rather than manual operator hijacking as in the 2015 Ukraine attack."
+    },
+    {
+      "id": "grid-008",
+      "topic": "GRID",
+      "domain": "ICS Malware",
+      "difficulty": "hard",
+      "question": "The Havex malware (Dragonfly campaign) is best known for using which mechanism to enumerate ICS devices?",
+      "options": {
+        "A": "Brute-forcing Wi-Fi passwords",
+        "B": "Encrypting HMIs for ransom",
+        "C": "Scanning OPC servers to catalog connected control devices",
+        "D": "Reflashing PLC firmware over USB"
+      },
+      "answer": "C",
+      "explanation": "Havex included an OPC-scanning module that queried OPC servers to map connected ICS assets - reconnaissance rather than destruction. It spread partly via trojanized ICS vendor software downloads ('watering hole'/supply-chain), notable as espionage against OT."
+    },
+    {
+      "id": "nerccip-004",
+      "topic": "NERC CIP",
+      "domain": "Standard Mapping",
+      "difficulty": "medium",
+      "question": "Which NERC CIP standard covers System Security Management - ports and services, patch management, malware prevention, and security event monitoring?",
+      "options": {
+        "A": "CIP-007",
+        "B": "CIP-005",
+        "C": "CIP-010",
+        "D": "CIP-004"
+      },
+      "answer": "A",
+      "explanation": "CIP-007 (System Security Management) addresses technical hardening: disabling unused ports/services, patch management, malicious code prevention, security event monitoring, and system access control. CIP-005 is the ESP, CIP-004 personnel/training, CIP-010 config change/vuln."
+    },
+    {
+      "id": "nerccip-005",
+      "topic": "NERC CIP",
+      "domain": "Standard Mapping",
+      "difficulty": "medium",
+      "question": "Which NERC CIP standard governs Configuration Change Management and Vulnerability Assessments?",
+      "options": {
+        "A": "CIP-006",
+        "B": "CIP-008",
+        "C": "CIP-011",
+        "D": "CIP-010"
+      },
+      "answer": "D",
+      "explanation": "CIP-010 requires baseline configurations, change management with authorization, monitoring for unauthorized changes, and periodic vulnerability assessments. CIP-006 is physical security, CIP-008 incident response, CIP-011 information protection."
+    },
+    {
+      "id": "nerccip-006",
+      "topic": "NERC CIP",
+      "domain": "Standard Mapping",
+      "difficulty": "medium",
+      "question": "Personnel risk assessments (background checks), access management, and security awareness training are addressed primarily by which standard?",
+      "options": {
+        "A": "CIP-005",
+        "B": "CIP-004",
+        "C": "CIP-009",
+        "D": "CIP-007"
+      },
+      "answer": "B",
+      "explanation": "CIP-004 (Personnel & Training) covers security awareness, training, personnel risk assessment (background screening), and access management/revocation. It's the 'people' standard, distinct from the technical and physical controls elsewhere in the CIP suite."
+    },
+    {
+      "id": "nerccip-007",
+      "topic": "NERC CIP",
+      "domain": "Standard Mapping",
+      "difficulty": "medium",
+      "question": "Incident reporting and response planning for BES Cyber Systems is the focus of which standard?",
+      "options": {
+        "A": "CIP-009",
+        "B": "CIP-008",
+        "C": "CIP-011",
+        "D": "CIP-010"
+      },
+      "answer": "B",
+      "explanation": "CIP-008 (Incident Reporting and Response Planning) requires an IR plan, testing, and reporting of Reportable Cyber Security Incidents. CIP-009 covers Recovery Plans (BC/DR for BES Cyber Systems), which is related but distinct."
+    },
+    {
+      "id": "nerccip-008",
+      "topic": "NERC CIP",
+      "domain": "Physical Security",
+      "difficulty": "easy",
+      "question": "The Physical Security Perimeter (PSP) protecting BES Cyber Systems is defined by which standard?",
+      "options": {
+        "A": "CIP-007",
+        "B": "CIP-006",
+        "C": "CIP-014",
+        "D": "CIP-005"
+      },
+      "answer": "B",
+      "explanation": "CIP-006 (Physical Security of BES Cyber Systems) governs the PSP - controlled physical access, monitoring, and logging. Don't confuse it with CIP-005 (the electronic ESP) or CIP-014 (physical security of specific critical transmission stations/substations)."
+    },
+    {
+      "id": "cism-005",
+      "topic": "CISM",
+      "domain": "Information Risk Management",
+      "difficulty": "medium",
+      "question": "What should primarily drive the prioritization of information security investments?",
+      "options": {
+        "A": "The preferences of the IT help desk",
+        "B": "Whatever competitors purchased",
+        "C": "The results of a risk assessment aligned to business impact",
+        "D": "The newest vendor product releases"
+      },
+      "answer": "C",
+      "explanation": "CISM ties spending to risk: investments should address the risks that matter most to business objectives, as identified by a risk assessment. Technology-led or competitor-led buying is the classic wrong answer - it isn't grounded in the organization's actual risk."
+    },
+    {
+      "id": "cism-006",
+      "topic": "CISM",
+      "domain": "Governance",
+      "difficulty": "medium",
+      "question": "Who should formally accept the residual risk of a specific business system?",
+      "options": {
+        "A": "The help desk supervisor",
+        "B": "The information security manager / CISO",
+        "C": "The relevant business/data owner (senior management)",
+        "D": "The external penetration tester"
+      },
+      "answer": "C",
+      "explanation": "Risk acceptance is a business decision owned by the business/data owner or senior management who own the asset and its risk appetite - not the security manager, who advises and implements. Placing acceptance with the business is a recurring CISM principle."
+    },
+    {
+      "id": "cism-007",
+      "topic": "CISM",
+      "domain": "Program Management",
+      "difficulty": "medium",
+      "question": "Which factor is MOST critical to the success of an information security program?",
+      "options": {
+        "A": "The number of security certifications held by staff",
+        "B": "The brand of firewall deployed",
+        "C": "The size of the security budget alone",
+        "D": "Visible senior management commitment and support"
+      },
+      "answer": "D",
+      "explanation": "CISM repeatedly elevates senior management support as the single most important success factor - it drives funding, authority, policy enforcement, and culture. Technology, headcount, and budget matter but are downstream of leadership buy-in."
+    },
+    {
+      "id": "cism-008",
+      "topic": "CISM",
+      "domain": "Risk Management",
+      "difficulty": "hard",
+      "question": "What best describes a Key Risk Indicator (KRI)?",
+      "options": {
+        "A": "A financial statement of security spending",
+        "B": "A metric that provides early warning of increasing risk exposure",
+        "C": "A metric of how efficiently a control operates day to day",
+        "D": "A list of open help-desk tickets"
+      },
+      "answer": "B",
+      "explanation": "A KRI is a forward-looking metric signaling rising risk exposure so management can act before an incident. Contrast with a KPI, which measures performance/effectiveness of a process or control. CISM distinguishes leading (KRI) from performance (KPI) indicators."
+    },
+    {
+      "id": "cism-009",
+      "topic": "CISM",
+      "domain": "Governance",
+      "difficulty": "medium",
+      "question": "What is the primary purpose of an information security steering committee?",
+      "options": {
+        "A": "To replace the board of directors",
+        "B": "To ensure security strategy aligns with business objectives and to provide cross-functional direction and buy-in",
+        "C": "To audit the financial statements",
+        "D": "To perform hands-on firewall configuration"
+      },
+      "answer": "B",
+      "explanation": "A steering committee brings business and IT leaders together to align security with business goals, prioritize initiatives, and secure organizational buy-in. It's a governance/direction body, not an operational or audit function."
+    },
+    {
+      "id": "ccna-006",
+      "topic": "CCNA",
+      "domain": "Subnetting",
+      "difficulty": "easy",
+      "question": "How many usable host addresses does a /30 subnet provide?",
+      "options": {
+        "A": "2",
+        "B": "6",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "A /30 has 2 host bits: 2^2 = 4 addresses minus network and broadcast = 2 usable. /30s are the classic choice for point-to-point router links. (/31 is a special case for P2P links per RFC 3021, giving 2 usable with no broadcast.)"
+    },
+    {
+      "id": "ccna-007",
+      "topic": "CCNA",
+      "domain": "Transport",
+      "difficulty": "easy",
+      "question": "Which transport-layer protocol is connectionless and provides no delivery guarantees?",
+      "options": {
+        "A": "ICMP",
+        "B": "ARP",
+        "C": "TCP",
+        "D": "UDP"
+      },
+      "answer": "D",
+      "explanation": "UDP is connectionless - no handshake, no acknowledgments, no retransmission - favoring low latency (VoIP, DNS, streaming). TCP is connection-oriented and reliable. ICMP is a network-layer control/diagnostic protocol; ARP resolves IP to MAC at Layer 2."
+    },
+    {
+      "id": "ccna-008",
+      "topic": "CCNA",
+      "domain": "Services",
+      "difficulty": "medium",
+      "question": "What is the correct order of the DHCP client-server message exchange?",
+      "options": {
+        "A": "Discover, Request, Offer, Acknowledge",
+        "B": "Offer, Discover, Acknowledge, Request",
+        "C": "Request, Offer, Discover, Acknowledge",
+        "D": "Discover, Offer, Request, Acknowledge"
+      },
+      "answer": "D",
+      "explanation": "DHCP follows DORA: the client broadcasts Discover, servers reply with Offer, the client Requests a specific offer, and the server sends Acknowledge with the lease. Memorize DORA and the order falls out."
+    },
+    {
+      "id": "ccna-009",
+      "topic": "CCNA",
+      "domain": "Addressing",
+      "difficulty": "easy",
+      "question": "Which protocol resolves a known IPv4 address to its corresponding MAC address on a local network?",
+      "options": {
+        "A": "DHCP",
+        "B": "ICMP",
+        "C": "DNS",
+        "D": "ARP"
+      },
+      "answer": "D",
+      "explanation": "ARP (Address Resolution Protocol) maps a Layer 3 IPv4 address to a Layer 2 MAC address within a broadcast domain. DNS resolves names to IPs, DHCP assigns IP configuration, ICMP handles diagnostics/errors like ping."
+    },
+    {
+      "id": "ccna-010",
+      "topic": "CCNA",
+      "domain": "NAT",
+      "difficulty": "medium",
+      "question": "What is the primary purpose of Network Address Translation (NAT)?",
+      "options": {
+        "A": "To encrypt traffic between sites",
+        "B": "To prevent Layer 2 loops",
+        "C": "To translate private (RFC 1918) addresses to public addresses, conserving public IPv4 space",
+        "D": "To assign VLAN tags to frames"
+      },
+      "answer": "C",
+      "explanation": "NAT (commonly PAT/overload) lets many private-addressed hosts share one or a few public IPs, conserving scarce IPv4 and hiding internal addressing. It doesn't encrypt (that's IPsec/TLS), tag VLANs (802.1Q), or prevent loops (STP)."
+    }
+  ]
+}
